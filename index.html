@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estilo Glow Up — Medias con Brillo</title>
+  <meta name="description" content="Medias con Brillo — Puerto Madryn. Pedilas por WhatsApp." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff5fb;
+      --bg2:#fff0f6;
+      --accent:#ff3a84;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#111; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100vh;}
+
+/* sparkle background */
+    .sparkles{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+    .sparkles span{position:absolute; width:6px; height:6px; background:rgba(255,255,255,0.9); border-radius:50%; box-shadow:0 0 8px rgba(255,255,255,0.9); opacity:0.9; transform:translateY(0); animation: drift 8s linear infinite;}
+    @keyframes drift{0%{transform:translateY(-10vh) scale(0.6); opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh) scale(1); opacity:0}}
+
+/* layout */
+    header{position:relative; z-index:3; padding:28px 18px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#ffdae6,#ffd4f0);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(203,26,95,0.08)}
+    .logo h1{margin:0;font-family:Montserrat;font-size:20px;color:#6b0b4a}
+    .site-title{font-family:Montserrat;font-size:20px;color:#b31b6c;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:#6b0b4a;text-decoration:none;font-weight:600}
+
+    .hero{padding:14px 18px;text-align:center; z-index:2}
+    .hero h2{font-family:Montserrat; margin:6px 0;font-size:28px;color:#b31b6c; text-shadow:0 6px 14px rgba(179,27,108,0.08)}
+    .hero p{margin:0;color:var(--muted)}
+
+    main{max-width:1100px;margin:12px auto;padding:18px; position:relative; z-index:2}
+
+    /* gallery */
+    .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px}
+    .item{background:white;border-radius:12px; overflow:hidden; box-shadow:0 8px 20px rgba(15,15,15,0.06)}
+    .thumb{width:100%; aspect-ratio:1/1; display:block; object-fit:cover; object-position:center center;}
+
+    .about{margin:22px 0;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(255,230,241,0.7), rgba(255,245,250,0.7)); box-shadow:0 6px 20px rgba(203,26,95,0.04)}
+    .about h3{margin:0 0 6px 0;color:#6b0b4a}
+    footer{padding:18px;text-align:center;color:var(--muted); font-size:14px}
+
+    /* whatsapp floating */
+    .wa{position:fixed;right:18px;bottom:18px;z-index:5}
+    .wa a{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25d366,#1ebe57);color:white;border-radius:999px;padding:12px 16px;text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(37,211,102,0.18)}
+
+    @media (max-width:600px){ .hero h2{font-size:22px} .gallery{gap:10px} }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden>
+    <!-- generated sparkles via JS for animation -->
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="logo"><h1>EG</h1></div>
+      <div>
+        <div class="site-title">Estilo Glow Up ✨</div>
+        <div style="font-size:13px;color:var(--muted)">Medias con Brillo • Puerto Madryn</div>
+      </div>
+    </div>
+    <nav aria-label="Principal">
+      <a href="#gallery">Catálogo</a>
+      <a href="#sobre">Sobre Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Medias con Brillo</h2>
+    <p>Descubrí nuestras medias con brillo y elegí tu estilo favorito 💖</p>
+  </section>
+
+  <main>
+    <section id="gallery" aria-label="Galería de medias">
+      <div class="gallery" id="galleryGrid">
+        <!-- Images: place your real images in the /images/ folder and name them image1.jpg, image2.jpg, ... -->
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image1.jpg" alt="Medias con brillo 1"></a></div>
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image2.jpg" alt="Medias con brillo 2"></a></div>
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image3.jpg" alt="Medias con brillo 3"></a></div>
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image4.jpg" alt="Medias con brillo 4"></a></div>
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image5.jpg" alt="Medias con brillo 5"></a></div>
+        <div class="item"><a href="#" class="openWa"><img class="thumb" src="images/image6.jpg" alt="Medias con brillo 6"></a></div>
+      </div>
+    </section>
+
+    <section id="sobre" class="about">
+      <h3>Sobre Nosotros</h3>
+      <p>Estilo Glow Up nació en Puerto Madryn para darle brillo a tu look 💖 Encontrá tus medias favoritas y pedilas directo por WhatsApp.</p>
+      <p style="margin-top:8px;color:var(--muted)">📍 Puerto Madryn, Chubut – Medias con Brillo</p>
+    </section>
+
+    <section id="contacto">
+      <h3>Contacto</h3>
+      <p>Pedilos por WhatsApp: <strong>+54 2804 951203</strong></p>
+    </section>
+  </main>
+
+  <footer>© Estilo Glow Up — Puerto Madryn • Medias con Brillo</footer>
+
+  <div class="wa">
+    <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer">💬 Pedir por WhatsApp</a>
+  </div>
+
+  <script>
+    // Sparkles generator
+    const sparklesContainer = document.querySelector('.sparkles');
+    for (let i=0;i<18;i++) {
+      const s = document.createElement('span');
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*-20 + 'vh';
+      s.style.width = (4+Math.random()*8) + 'px';
+      s.style.height = s.style.width;
+      s.style.animationDelay = (Math.random()*6) + 's';
+      s.style.opacity = Math.random();
+      sparklesContainer.appendChild(s);
+    }
+
+    // WhatsApp link (international format)
+    const waNumber = '542804951203';
+    const prefilled = encodeURIComponent('Hola 💖 vi tus medias con brillo en Estilo Glow Up y quiero más info.');
+    const waUrl = `https://wa.me/${waNumber}?text=${prefilled}`;
+    document.getElementById('waBtn').href = waUrl;
+
+    // Make gallery images open WhatsApp
+    document.querySelectorAll('.openWa').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        window.open(waUrl, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
